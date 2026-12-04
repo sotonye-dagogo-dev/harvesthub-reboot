@@ -20,7 +20,7 @@ import { CategorySidebar } from "@/components/features/home/CategorySidebar";
 import { FlashSaleCountdown } from "@/components/features/home/FlashSaleCountdown";
 import { HomeSection } from "@/components/features/home/HomeSection";
 import { HomeValueStrip } from "@/components/features/home/HomeValueStrip";
-import { BrandCross } from "@/components/brand";
+import { BrandField } from "@/components/brand";
 import { SponsoredAdSlot } from "@/components/features/ads/SponsoredAdSlot";
 import {
   DEFAULT_PRODUCT_SORT,
@@ -318,7 +318,7 @@ export function HomeContent({ banners, products, vendors }: HomeContentProps) {
               <BannerCarousel banners={activeBanners} autoPlay />
             ) : (
               <div className="relative flex h-full min-h-[14rem] flex-col justify-center overflow-hidden rounded-ds-md bg-ds-brand-deep p-6 text-ds-brand-on-deep sm:p-10">
-                <BrandCross
+                <BrandField
                   size={260}
                   className="pointer-events-none absolute -right-10 -top-6 text-white opacity-10"
                   title=""

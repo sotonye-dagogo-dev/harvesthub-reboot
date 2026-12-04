@@ -3,23 +3,19 @@ import { cn } from "@/lib/utils";
 /**
  * MyHarvestHub brand mark + lockups.
  *
- * The mark is a magenta shopping bag carrying a hand-drawn brush cross,
- * on a brand-purple tile. Wordmarks are rendered as live text so they
+ * The mark is a magenta shopping bag carrying a field (furrows under a
+ * rising sun, for "The field the Lord has blessed") on a brand-purple tile. Wordmarks are rendered as live text so they
  * pick up the design-system tokens in light and dark mode.
  *
  * Static asset versions live in /public/brand (SVG + PNG).
  */
 
-const CROSS_PATHS = [
-  "M42 8 Q46 4 49 8 C44 40 36 70 33 99 Q31 101 29 99 C31 70 37 40 42 8 Z",
-  "M8 47 Q6 44 10 43 C35 36 65 29 93 23 Q98 23 97 27 Q96 30 92 30 C65 34 37 41 12 49 Q9 50 8 47 Z",
-  "M48 23 Q51 21 52 24 C52 32 52 40 51 47 Q50 50 48 47 C48 40 48 32 48 23 Z",
-];
 
 export const BRAND_COLORS = {
   purple: "#2B0B4E",
   magenta: "#B81D82",
   violet: "#8E24AA",
+  sun: "#F5B82E",
 } as const;
 
 interface MarkProps {
@@ -28,7 +24,7 @@ interface MarkProps {
   title?: string;
 }
 
-/** Square app-icon mark (bag + brush cross). */
+/** Square app-icon mark (bag + field and rising sun). */
 export function LogoMark({ size = 40, className, title = "MyHarvestHub" }: MarkProps) {
   return (
     <svg
@@ -51,45 +47,46 @@ export function LogoMark({ size = 40, className, title = "MyHarvestHub" }: MarkP
         strokeWidth="3"
         strokeLinecap="round"
       />
-      <g
-        fill="#FFFFFF"
+      <circle cx="32" cy="36.5" r="6" fill={BRAND_COLORS.sun} />
+      <path
+        d="M16.9 41 Q32 35 47.1 41 L47.5 53 Q47 55 45 55 H19 Q17 55 16.5 53 Z"
+        fill={BRAND_COLORS.magenta}
+      />
+      <path
+        d="M18 41 Q32 35 46 41 M17.6 46.5 Q32 40.5 46.4 46.5 M17.2 52 Q32 46 46.8 52"
+        fill="none"
         stroke="#FFFFFF"
-        strokeWidth="4.5"
-        strokeLinejoin="round"
-        transform="translate(18.8 26.6) scale(0.27)"
-      >
-        {CROSS_PATHS.map((d) => (
-          <path key={d} d={d} />
-        ))}
-      </g>
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
-/** The brushstroke cross on its own; inherits `currentColor`. */
-export function BrandCross({ size = 40, className, title = "Cross" }: MarkProps) {
+/** Decorative field motif (rising sun over furrows); inherits `currentColor`. */
+export function BrandField({ size = 40, className, title = "" }: MarkProps) {
   return (
     <svg
       width={size}
-      height={(size * 102) / 100}
-      viewBox="0 0 100 102"
-      role="img"
-      aria-label={title}
+      height={(size * 40) / 64}
+      viewBox="0 0 64 40"
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      aria-label={title || undefined}
       className={cn("flex-shrink-0", className)}
-      fill="currentColor"
+      fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinejoin="round"
+      strokeWidth="3"
+      strokeLinecap="round"
     >
-      {CROSS_PATHS.map((d) => (
-        <path key={d} d={d} />
-      ))}
+      <circle cx="32" cy="14" r="9" fill="currentColor" stroke="none" />
+      <path d="M4 22 Q32 10 60 22 M3 30 Q32 18 61 30 M2 38 Q32 26 62 38" />
     </svg>
   );
 }
 
 interface LogoProps {
-  /** `horizontal` = mark + MyHarvestHub wordmark; `church` = brush cross + capitals lockup */
+  /** `horizontal` = mark + MyHarvestHub wordmark; `church` = mark + capitals lockup */
   variant?: "horizontal" | "church";
   markSize?: number;
   showTagline?: boolean;
@@ -109,11 +106,8 @@ export function Logo({
 }: LogoProps) {
   if (variant === "church") {
     return (
-      <span className={cn("inline-flex items-end gap-1", className)} aria-label="MyHarvestHub">
-        <BrandCross
-          size={markSize}
-          className={inverted ? "text-white" : "text-ds-brand-deep dark:text-white"}
-        />
+      <span className={cn("inline-flex items-center gap-2", className)} aria-label="MyHarvestHub">
+        <LogoMark size={markSize} title="" />
         <span className="flex flex-col leading-none">
           <span
             className={cn(
