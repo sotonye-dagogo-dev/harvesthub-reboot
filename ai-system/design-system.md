@@ -29,8 +29,8 @@
 
 ### Brand assets (2026-11 rebrand)
 
-- Logo = magenta shopping bag carrying a hand-drawn brush cross on a brand-purple tile. Slogan "The field the Lord has blessed".
-- React: `components/brand` → `<Logo />` (horizontal), `<Logo variant="church" />` (capitals lockup), `<LogoMark />`, `<BrandCross />`.
+- Logo = magenta shopping bag carrying a field (white furrows under a gold rising sun) on a brand-purple tile. Slogan "The field the Lord has blessed".
+- React: `components/brand` → `<Logo />` (horizontal), `<Logo variant="church" />` (capitals lockup), `<LogoMark />`, `<BrandField />` (decorative).
 - Static: `public/brand/*.svg|png`, `public/favicon.svg`, `public/favicon.ico`, `public/icons/*` (maskable), `public/myharvesthublogo.png` (kept for existing references).
 - Storefront follows a Jumia-style layout: promo strip → header (logo, search + SEARCH button, account menu, help, cart) → category menu | hero | ad rail → value strip → coloured section bars (`components/features/home/HomeSection`).
 
